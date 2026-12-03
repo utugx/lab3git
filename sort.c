@@ -81,3 +81,58 @@ void sort_selection(int *mas, int n) {
         mas[max_idx] = temp;
     }
 }
+
+static void merge_sort_rec(int *a, int *c, int left, int right) {
+    if (left >= right) {
+        return;
+    }
+
+    int mid = left + (right - left) / 2;
+    merge_sort_rec(a, c, left, mid);
+    merge_sort_rec(a, c, mid + 1, right);
+
+    int i = left;
+    int j = mid + 1;
+    int k = left;
+
+    while (i <= mid && j <= right) {
+        if (a[i] <= a[j]) {
+            c[k] = a[i];
+            i++;
+        } else {
+            c[k] = a[j];
+            j++;
+        }
+        k++;
+    }
+
+    while (i <= mid) {
+        c[k] = a[i];
+        i++;
+        k++;
+    }
+
+    while (j <= right) {
+        c[k] = a[j];
+        j++;
+        k++;
+    }
+
+    for (int b = left; b <= right; b++) {
+        a[b] = c[b];
+    }
+}
+
+void sort_merge(int *mas, int n) {
+    if (mas == NULL || n <= 1) {
+        return;
+    }
+
+    int *aux = (int*)malloc(n * sizeof(int));
+    if (aux == NULL) {
+        return;
+    }
+
+    merge_sort_rec(mas, aux, 0, n - 1);
+    free(aux);
+}
