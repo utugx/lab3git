@@ -6,7 +6,7 @@
 int* fill(int mnval, int mxval, int n, int mod);
 
 // 1. Гномья сортировка (перебор со сбросом индекса i = -1)
-void sort_gnome(int *mas, int n);
+void sort_simple(int *mas, int n);
 
 // 2. Сортировка обменом в обратном проходе с break
 void sort_exchange(int *mas, int n);
