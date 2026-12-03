@@ -52,3 +52,17 @@ void sort_exchange(int *mas, int n) {
         }
     }
 }
+
+void sort_insertion(int *mas, int n) {
+    int temp;
+    for (int i = 1; i < n; i++) {
+        temp = mas[i];
+        int j = i - 1;
+
+        while (j >= 0 && mas[j] > temp) {
+            mas[j + 1] = mas[j];
+            j--;
+        }
+        mas[j + 1] = temp;
+    }
+}
