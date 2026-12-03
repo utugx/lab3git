@@ -1,0 +1,40 @@
+#include <stdlib.h>
+#include "sort.h"
+
+int* fill(int mnval, int mxval, int n, int mod) {
+    int i, gap = 0, cntV = mxval - mnval + 1;
+    int *mas = (int*)malloc(n * sizeof(int));
+
+    if (mas == NULL) return NULL;
+
+    if (n > cntV) gap = n - cntV;
+
+    for (i = 0; i < n; i++) {
+        if (mod == 0) {
+            int val = mnval + i - gap;
+            if (val < mnval) val = mnval;
+            if (val > mxval) val = mxval;
+            mas[i] = val;
+        } else if (mod == 1) {
+            int val = mxval - i + gap;
+            if (val < mnval) val = mnval;
+            if (val > mxval) val = mxval;
+            mas[i] = val;
+        } else {
+            mas[i] = mnval + rand() % cntV;
+        }
+    }
+    return mas;
+}
+
+void sort_simple(int *mas, int n) {
+    int i, perem;
+    for (i = 0; i < n - 1; i++) {
+        if (mas[i] > mas[i + 1]) {
+            perem = mas[i];
+            mas[i] = mas[i + 1];
+            mas[i + 1] = perem;
+            i = -1;
+        }
+    }
+}
