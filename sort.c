@@ -38,3 +38,17 @@ void sort_simple(int *mas, int n) {
         }
     }
 }
+
+void sort_exchange(int *mas, int n) {
+    int temp;
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = i + 1; j != 0; j--) {
+            if (mas[j] < mas[j - 1]) {
+                temp = mas[j];
+                mas[j] = mas[j - 1];
+                mas[j - 1] = temp;
+            }
+            else break;
+        }
+    }
+}
