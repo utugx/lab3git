@@ -66,3 +66,18 @@ void sort_insertion(int *mas, int n) {
         mas[j + 1] = temp;
     }
 }
+
+void sort_selection(int *mas, int n) {
+    int i, j, temp, max_idx;
+    for (i = n - 1; i > 0; i--) {
+        max_idx = 0;
+        for (j = 1; j <= i; j++) {
+            if (mas[j] > mas[max_idx]) {
+                max_idx = j;
+            }
+        }
+        temp = mas[i];
+        mas[i] = mas[max_idx];
+        mas[max_idx] = temp;
+    }
+}
