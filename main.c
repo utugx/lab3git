@@ -203,4 +203,8 @@ abc -> Invalid sort choice input. (буквы в выборе)
 a b c d -> Invalid array parameters. (буквы в параметрах)
 
 1 10 -> Invalid array parameters. (неполный ввод)
+
+1 10 2000000000 2 -> Memory allocation error. (ошибка выделения памяти при большом n)
+
+2147483640 2147483647 5 0
 */
